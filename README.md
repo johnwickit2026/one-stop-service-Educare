@@ -2,7 +2,7 @@
 
 An open-source, multi-tenant **One-Stop Service Platform** built for educational institutions (schools, colleges, universities) and organizations. Institutions can enable only the departments they need—from **34 modular departments** across Academics, Admissions, Exams, HR, Finance, and Campus Operations—and run them from **one unified account** across Web, Mobile (Android & iOS), and Classroom Smart Boards (**Exam Mania**).
 
-> **Project Status:** Architecture, Business Requirements (BRD), and Functional Requirements (FRD) finalized. Currently preparing initial repository scaffolding and Phase 1 pilot implementation.
+> **Project Status:** Architecture, Business Requirements (BRD), Functional Requirements (FRD), AI Hierarchy, and Role-Based School Feature Specifications finalized (stored on the `documentation` branch). Currently preparing initial repository scaffolding and Phase 1 pilot implementation.
 
 ---
 
@@ -24,6 +24,40 @@ This project aims to provide an **open, modular, security-first alternative** wh
   - **People & Finance (D12–D17):** HR Administration, Time & Leave with pending balance reservations (`W02`), Payroll & Benefits, Automated Evidence-Based KPIs (`W03`), Accounts & Cashier, Finance & Treasury.
   - **Purchasing & Campus (D18–D25):** Procurement, Stores & Fixed Assets, Library, Laboratories, Facilities, Transport, Hostel, Canteen.
   - **Student & Institutional (D26–D34):** Health & Wellbeing, Student Affairs, Reception & Security, Communication & Staff Chat, IT Service Desk, Quality Assurance, Research, Careers & Alumni, Public Website & AI Admissions Desk (`W05`).
+
+---
+
+## Role-Based School Dashboards
+
+Detailed feature specifications for the school pilot cover six role-based dashboards:
+
+- **Teacher Dashboard:** Staff profile & QR contact, monthly attendance calendar, searchable student directory & summaries, student attendance & leave review, personal & class routines, class notes, lesson evaluations, courses & syllabuses, exam schedules, marks entry & comparison, report cards & tabulation sheets, notices/events/resources, multilingual top bar (English, বাংলা, عربي), and AI-assisted workflows (student résumé feedback, competition matching, weekly exam drafting, and photo/prompt class organization).
+- **Student Dashboard:** Unified overview of classes, tasks, exams, attendance, results, and notices; a living **student résumé/profile** (academics, ECA, language proficiency, achievements, character, skills) updated through teacher-reviewed feedback; weekly AI-generated exams with disclosed privacy/portal rules; competition recommendations; leave requests; and fee balance / semester enrollment tracking.
+- **Parent Dashboard:** Role-protected access limited to linked children; child attendance & leave submissions; routines, courses, and syllabuses; teacher tasks & feedback; exam schedules, marks, and report cards; competition recommendations; staff communication; tuition invoices/payments; and semester enrollment submission & tracking.
+- **Client Master Admin Dashboard:** Multi-campus, faculty, department, session, shift, and branding configuration; staff/student/guardian account lifecycle & module/seat entitlements; verified guardian–child linking; time-bound delegated authority; governance meetings & consolidated campus reports; and validated trial data imports with audit logs.
+- **Coordinator / Department Admin Dashboard:** Worksheet & classwork review/approval workflows, curriculum mapping & syllabus coverage tracking, conflict-aware routine & substitute allocation, attendance/leave exception resolution, live-balance staff leave approvals, and evidence-based staff KPI scorecards.
+- **Exam Controller & Digital Board ("Exam Mania") Dashboard:** Exam sittings, blueprints, accommodations, seating & invigilation rosters; AI/teacher paper & answer-key moderation with version freezing; room-paired live digital countdown board with audio alerts & restart recovery; disruption/retake adjudication; double-marking, moderation & result publication; and post-publication mark recheck/appeal history.
+
+---
+
+## AI Hierarchy, Routing & Safeguards
+
+AI capabilities are structured around task-specialist models with strict application-level governance (**models are never an authorization layer**):
+
+| Model / Role | Responsibility |
+|---|---|
+| **Opus** | Complex reasoning, multi-step orchestration, student-progress analysis, and competition matching. |
+| **Sonnet** | Normal conversational chat, explaining approved school records, and image/document understanding. |
+| **Haiku** | Short, well-scoped text tasks (summaries, translations, formatting). |
+| **Fable** | Production-issue analysis and engineer-fix verification (does not modify software directly). |
+| **ChatGPT** | Document generation, image generation, and formatting tasks. |
+
+**Core Safeguards:**
+1. Enforce user role, permissions, and linked-account checks *before* retrieving records or invoking any model.
+2. Route requests to the least complex suitable specialist; reserve Opus for multi-step reasoning/orchestration.
+3. Treat AI outputs as drafts or recommendations—require staff confirmation before updating official records, routines, or exams.
+4. Send only minimum necessary data through school-approved integrations; cite sources and deadlines for web-retrieved competitions.
+5. Keep fee calculations, payments, and enrollment submissions inside verified app workflows (AI only explains records).
 
 ---
 
@@ -57,15 +91,18 @@ one-stop-app/
 
 ---
 
-## Documentation in This Repository
+## Documentation
+
+All project specification and planning documents are maintained on the **`documentation`** branch under `Documents/`:
 
 | Document | Description |
 |---|---|
-| [ARCHITECTURE_AND_PLAN.md](./ARCHITECTURE_AND_PLAN.md) | System architecture, DB & scaling strategy, APIs, 34-department feature list, 13-week Phase 1 sprint plan, and governance. |
-| [One_Stop_Platform_Architecture_and_Plan_with_diagrams.docx](./One_Stop_Platform_Architecture_and_Plan_with_diagrams.docx) | Word document with rendered architecture, sequence, ERD, and Gantt diagrams. |
-| [Client_Overview_One_Stop_Platform.md](./Client_Overview_One_Stop_Platform.md) | Plain-English overview for schools, organizations, and non-technical stakeholders. |
-| [Academic_Service_Platform_BRD.docx](./Academic_Service_Platform_BRD.docx) | Business Requirements Document (42 BRs + 34-department catalogue). |
-| [Academic_Service_Platform_FRD.docx](./Academic_Service_Platform_FRD.docx) | Functional Requirements Document (pilot workflows W01–W05, acceptance tests AT01–AT09). |
+| [ARCHITECTURE_AND_PLAN.md](../../blob/documentation/Documents/ARCHITECTURE_AND_PLAN.md) | System architecture, DB & scaling strategy, APIs, 34-department feature list, 13-week Phase 1 sprint plan, and governance. |
+| [One_Stop_Platform_Architecture_and_Plan_with_diagrams.docx](../../blob/documentation/Documents/One_Stop_Platform_Architecture_and_Plan_with_diagrams.docx) / [.pdf](../../blob/documentation/Documents/One_Stop_Platform_Architecture_and_Plan_with_diagrams.pdf) | Architecture, sequence, ERD, and Gantt diagrams. |
+| [Academic_Service_Platform_BRD.docx](../../blob/documentation/Documents/Academic_Service_Platform_BRD.docx) | Business Requirements Document (42 BRs + 34-department catalogue). |
+| [Academic_Service_Platform_FRD.docx](../../blob/documentation/Documents/Academic_Service_Platform_FRD.docx) | Functional Requirements Document (pilot workflows W01–W05, acceptance tests AT01–AT09). |
+| [AI_Hierarchy.md](../../blob/documentation/Documents/AI_Hierarchy.md) / [.pdf](../../blob/documentation/Documents/AI_Hierarchy.pdf) | AI model specialist hierarchy, feature-based routing, and governance safeguards. |
+| [Sit_one_school/feature.md](../../blob/documentation/Documents/Sit_one_school/feature.md) / [School_Feature_List.pdf](../../blob/documentation/Documents/Sit_one_school/School_Feature_List.pdf) | Detailed feature list across Teacher, Parent, Student, Master Admin, Coordinator, and Exam Controller dashboards. |
 
 ---
 
