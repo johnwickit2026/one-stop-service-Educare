@@ -126,6 +126,9 @@ feat - 30:
 
 there should organizing feature for teachers for example it is for normal teachers who don't understand tech much. they can just use ai feature on the app like they click a pic and tell them update class, it will automatically update the class routine, attendance, and other related data. It will also suggest the best way to organize the class based on student performance and feedback.. it will work in automation manner like it will automatically update the class routine, attendance, and other related data. 
 -----------------------------------------------------------------------------------------------------------------------------------------------
+feat - 31:
+teachers will get notified of their class before fixed time like 10 mins it will send a notification to the teacher about the upcoming class, so they can prepare accordingly. during the class time there will be alarm where he needs to turn it off by scanning the qr code of the class, if he doesn't scan it will send a notification to the admin and also to the teacher about the missed class.
+------------------------------------------------------------------------------------------------------------------------------------------------
 
 Parent Dashboard Features
 =========================
