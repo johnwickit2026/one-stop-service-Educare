@@ -127,7 +127,19 @@ feat - 30:
 there should organizing feature for teachers for example it is for normal teachers who don't understand tech much. they can just use ai feature on the app like they click a pic and tell them update class, it will automatically update the class routine, attendance, and other related data. It will also suggest the best way to organize the class based on student performance and feedback.. it will work in automation manner like it will automatically update the class routine, attendance, and other related data. 
 -----------------------------------------------------------------------------------------------------------------------------------------------
 feat - 31:
-teachers will get notified of their class before fixed time like 10 mins it will send a notification to the teacher about the upcoming class, so they can prepare accordingly. during the class time there will be alarm where he needs to turn it off by scanning the qr code of the class, if he doesn't scan it will send a notification to the admin and also to the teacher about the missed class.
+teachers will get notified of their class before fixed time like 10 mins it will send a notification to the teacher about the upcoming class, so they can prepare accordingly. during the class time there will be alarm where he needs to turn it off by scanning the qr code of the class, if he doesn't scan it will send a notification to the admin and also to the teacher about the missed class. A proxy system is also included where a proxy teacher can be assigned to a class, proxy class counts/numbers are tracked, and multiple teachers can be added to a single class.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------
+feat - 32:
+A teacher, lead teacher, or preceptor can call a meeting and select the participating teachers. Once scheduled, notifications are sent to all invited teachers, followed by a 10-minute-before reminder for the attendees and a 20-minute-before reminder to the staff to prepare the meeting room. At the scheduled meeting time, an alarm sounds on each invited teacher's device and can only be turned off by scanning the meeting QR code displayed on the organizer's phone to join and record attendance. The meeting organizer can cancel the meeting, update the meeting time (notifying attendees and staff), or excuse any teacher from the meeting.
+------------------------------------------------------------------------------------------------------------------------------------------------
+
+feat - 33:
+The Teacher Dashboard supports role-based hierarchy levels (with a role switcher if a user holds multiple roles) that scope data visibility, approvals, and available actions across dashboard features:
+- Subject Teacher (Base Level — Subject/Section Scope): Accesses only assigned classes and subjects for attendance, class notes, lesson evaluations, marks entry, and individual student daily task/feedback updates.
+- Preceptor / Class Teacher (Class/Section Scope): Includes Subject Teacher capabilities plus full access to assigned class/section student and parent information, student leave review, generating and publishing report cards and tabulation sheets, class-level student profile oversight, and calling meetings.
+- Lead Teacher (Department Scope): Holds higher authority over Preceptors and Subject Teachers within their department; manages departmental study plans and syllabus pacing, monitors subject teachers' class progress, lesson evaluations, and marks completion, and can call department meetings.
+- Academic Coordinator (Institution/Program Scope): Holds top academic oversight across all departments; manages and controls overall study plans, academic programs, teacher allocations, syllabus coverage, and cross-department monitoring.
 ------------------------------------------------------------------------------------------------------------------------------------------------
 
 Parent Dashboard Features
